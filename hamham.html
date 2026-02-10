@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You Safia</title>
+    <style>
+        body {
+            background-color: red;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        h1 {
+            font-family: 'Arial', sans-serif;
+            font-size: 50px;
+            color: white;
+            text-align: center;
+            position: absolute;
+            z-index: 10;
+        }
+        .heart {
+            font-size: 200px;
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+        .heart-fall, .love-message {
+            position: absolute;
+            top: -50px;
+            animation: fall 5s linear infinite;
+            font-size: 30px;
+            color: white;
+        }
+        .love-message {
+            font-size: 25px;
+            color: pink;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>I love you Safia</h1>
+    <div class="heart">❤️</div>
+
+    <script>
+        // List of love messages in English
+        const loveMessages = [
+            "I love you Safia ❤️",
+            "You are my love, Safia ❤️",
+            "Safia, you are my heart ❤️",
+            "I love you endlessly, Safia ❤️",
+            "Forever, Safia ❤️"
+        ];
+
+        // Create a rain of hearts and love messages
+        setInterval(() => {
+            let heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw'; // Random position on X axis
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's'; // Random fall speed
+            document.body.appendChild(heart);
+
+            // Create a love message falling
+            let loveMessage = document.createElement('div');
+            loveMessage.classList.add('love-message');
+            loveMessage.innerHTML = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            loveMessage.style.left = Math.random() * 100 + 'vw'; // Random position on X axis
+            loveMessage.style.animationDuration = Math.random() * 2 + 3 + 's'; // Random fall speed
+            document.body.appendChild(loveMessage);
+
+            // Remove the heart and the message after they've finished falling
+            setTimeout(() => {
+                heart.remove();
+                loveMessage.remove();
+            }, 5000);
+        }, 150);
+    </script>
+
+</body>
+</html>
+
